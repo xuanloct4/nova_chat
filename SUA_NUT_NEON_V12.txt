@@ -1,0 +1,9 @@
+NOVA v12 - NUT NEON THEO ANH MAU
+
+- Khong tao anh giao dien: day la nut HTML/CSS that, bam duoc.
+- Side bar: nut bo tron, vien xanh/tim, icon Nova SVG rieng.
+- Top bar: Giong / API / Web / Doc / Theme co icon neon.
+- Khung nhap: Anh / Man hinh / Mic / Gui co icon va hover phat sang.
+- Duoi cau tra loi: Sao chep / Chia se / Nghe / Huu ich / Chua tot / Suy nghi lai co icon rieng.
+- Ca nhan hoa: 4 the tuy chinh co icon rieng.
+- Chuc nang va id nut cu duoc giu nguyen.

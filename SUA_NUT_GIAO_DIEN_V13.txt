@@ -1,0 +1,4 @@
+Nova v13: sửa bộ nút thật của ứng dụng theo giao diện neon xanh-tím của ảnh mẫu.
+- CSS neon được chuyển vào stylesheet CHÍNH của app (v12 đã chèn nhầm vào HTML xuất chat).
+- Sidebar, topbar, composer, nút gửi, nút câu trả lời, modal, cá nhân hoá đều đồng bộ.
+- Giữ nguyên ID và chức năng JavaScript cũ.

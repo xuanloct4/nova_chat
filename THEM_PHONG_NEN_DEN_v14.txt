@@ -1,0 +1,5 @@
+Nova v14
+- Thêm phông nền thứ 11: Đen (#000000).
+- Panel chuyển sang đen/xám rất tối để dễ đọc.
+- Giữ phong cách nút neon xanh–tím.
+- Nova ghi nhớ phông nền đã chọn.

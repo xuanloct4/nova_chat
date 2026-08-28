@@ -1,0 +1,9 @@
+NOVA LOCAL AI v10 — CLEAN CHAT
+
+- Bo emoji/sticker trang tri trong khu vuc tin nhan.
+- Bo mu vua va cac emoji o Welcome cua chat.
+- Avatar tin nhan dung chu N/B don gian, khong dung sticker/nhan vat.
+- Thanh cong cu cau tra loi dung chu: Sao chep, Chia se, Nghe, Huu ich, Chua tot, Suy nghi lai.
+- Local AI duoc yeu cau khong tu sinh emoji/sticker trang tri.
+- Tin nhan cu cua Nova khi hien thi/copy/share se duoc lam sach emoji.
+- Khong xoa emoji o cac khu chuc nang khac nhu chon nhan vat; thay doi nay tap trung vao chat.

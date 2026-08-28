@@ -1,0 +1,16 @@
+NOVA — GIỌNG TỰ NHIÊN / TIẾNG VIỆT HQ 🇻🇳
+
+CÁCH DỄ NHẤT TRÊN MAC
+1. Giải nén Nova.
+2. Bấm đúp MO_NOVA_OWNER_GIONG_TU_NHIEN.command để mở Nova đúng chế độ local.
+3. Vào Cài đặt giọng nói và bấm 1 trong 10 giọng. Nova sẽ đổi voice thật nếu máy có nhiều giọng phù hợp; nếu máy chỉ có 1 giọng Việt, Nova vẫn đổi phong cách bằng tốc độ/cao độ tự nhiên.
+
+MUỐN GIỌNG VIỆT NEURAL HQ OFFLINE
+1. Chạy CAI_GIONG_TIENG_VIET_HQ_MAC.command một lần (lần đầu cần Internet để tải model).
+2. Sau đó mở lại bằng MO_NOVA_OWNER_GIONG_TU_NHIEN.command.
+3. Chọn Tự động hoặc Vietnamese Neural HQ — Piper.
+
+LƯU Ý
+- Nếu mở OWNER_DEMO_GIA_MOI.html trực tiếp bằng file://, Chrome không thể gọi server local. Nova vẫn đổi được giọng trình duyệt, nhưng độ tự nhiên phụ thuộc các voice đã cài trên macOS.
+- Trong macOS, giọng Enhanced/Premium/Việt nếu có sẽ được Nova ưu tiên.
+- Bản này đã sửa lỗi Chrome chưa tải xong danh sách voice khiến bấm đổi giọng nhưng vẫn giữ giọng cũ.

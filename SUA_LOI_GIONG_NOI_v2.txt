@@ -1,0 +1,17 @@
+NOVA OWNER — VOICE FIX v2
+
+Đã sửa:
+- Bấm Nova/Luna/Aria/Kai/Sol/Yuki/Ivy/Rex/Mira/Leo giờ chờ Chrome tải danh sách voice rồi mới đổi.
+- Không còn giữ lại voice cũ nếu preset mới chưa tìm thấy đúng tên.
+- Mỗi preset có slot voice riêng + tốc độ/cao độ riêng.
+- Ưu tiên voice vi-VN và voice Enhanced/Premium/Natural/Neural/Siri nếu hệ thống cung cấp.
+- Giảm pitch/rate quá cực đoan để bớt cảm giác máy móc.
+- Hiện tên voice thật đang được dùng ngay trong Cài đặt giọng nói.
+- Khi mở bằng file://, Nova tự dùng browser voice thay vì cố gọi local server rồi lỗi.
+- Thêm MO_NOVA_OWNER_GIONG_TU_NHIEN.command để mở Nova qua local server trên Mac.
+- Local server chọn voice macOS theo preset và ưu tiên đúng ngôn ngữ.
+- Sửa nhãn "Nova Max · Owner Demo" thành "Nova Max · Owner".
+
+Để giọng Việt tự nhiên hơn nữa:
+1) Chạy CAI_GIONG_TIENG_VIET_HQ_MAC.command một lần.
+2) Sau đó mở bằng MO_NOVA_OWNER_GIONG_TU_NHIEN.command.

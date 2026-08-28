@@ -1,0 +1,41 @@
+NOVA + FIREBASE — CHECKLIST
+
+A. CHẠY NGAY BẰNG EMULATOR (KHÔNG CẦN DEPLOY)
+1. Giải nén ZIP.
+2. Trên Mac bấm:
+   SETUP_AND_RUN_FIREBASE_MAC.command
+3. Nếu Firebase CLI chưa có, script sẽ cài.
+4. Emulator mở:
+   Nova:       http://127.0.0.1:5000
+   Emulator UI:http://127.0.0.1:4000
+   Auth:       127.0.0.1:9099
+   Firestore:  127.0.0.1:8080
+   Functions:  127.0.0.1:5001
+5. Ở Emulator, Email/Password có thể dùng để test tài khoản local.
+6. Đây là dữ liệu test, không phải dữ liệu cloud thật.
+
+B. KẾT NỐI FIREBASE PROJECT THẬT
+1. Tạo/chọn project trong Firebase Console.
+2. Trong Authentication:
+   - bật Email/Password
+   - bật Google nếu muốn Google Sign-In
+3. Cài Firebase CLI:
+   npm install -g firebase-tools
+4. Đăng nhập:
+   firebase login
+5. Chọn project:
+   firebase use --add
+6. Nếu dùng Functions/API:
+   - project có thể cần billing phù hợp
+   - cấu hình secrets OPENAI_API_KEY và BILLING_CONFIG nếu dùng AI/payment
+
+C. DEPLOY
+1. Chạy:
+   DEPLOY_FIREBASE_MAC.command
+2. Hoặc:
+   firebase deploy --only hosting,firestore:rules,functions
+
+D. QUAN TRỌNG
+- Owner Demo chỉ là demo local.
+- Đăng nhập thật của người dùng dùng public/index.html qua Hosting/Emulator.
+- Emulator và Firebase cloud là hai môi trường dữ liệu khác nhau.

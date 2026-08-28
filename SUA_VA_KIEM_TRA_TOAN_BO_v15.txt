@@ -1,0 +1,10 @@
+NOVA v15 — kiểm tra và sửa lỗi
+
+Đã sửa:
+1. Nút Tiếp tục với tư cách Khách hoạt động.
+2. Local AI không còn bị cắt cứng 24 tin nhắn; server tự giới hạn theo Nhanh/Cân bằng/Thông minh.
+3. Nút AI mở Local AI Setup thay vì gọi API endpoint cũ không tồn tại.
+4. Web Search khi bật sẽ thử lấy dữ liệu DuckDuckGo qua server local, không cần API key.
+5. Theme sáng/tối được ghi nhớ.
+6. File .command trên macOS được đặt quyền thực thi trong ZIP.
+7. Giữ nguyên phông nền Đen và hệ nút neon v13/v14.

@@ -1,0 +1,10 @@
+NOVA LOCAL AI v6 — GIAO DIEN GON HON
+
+Da chuyen 4 muc khoi sidebar vao Ca nhan hoa:
+- Phong nen
+- Chon nhan vat
+- Local AI Setup
+- Lich su tro chuyen
+
+Khong xoa tinh nang. Mo Ca nhan hoa de truy cap 4 muc nay.
+Da sua Phong nen de khong bi chong modal khi mo tu Ca nhan hoa.

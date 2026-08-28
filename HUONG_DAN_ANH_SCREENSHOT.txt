@@ -1,0 +1,21 @@
+NOVA — THÊM ẢNH & ẢNH MÀN HÌNH
+
+Đã thêm:
+• 🖼️ Chọn ảnh từ máy
+• 🖥️ Chụp màn hình / cửa sổ / tab
+• ⌘V / Ctrl+V để dán ảnh từ clipboard
+• Kéo-thả ảnh vào ô chat
+• Xem ảnh thu nhỏ trước khi gửi
+• AI online có thể nhìn ảnh/screenshot và trả lời
+
+CHỤP MÀN HÌNH:
+1. Bấm 🖥️
+2. Chọn Screen / Window / Tab trong hộp của Chrome
+3. Cho phép chia sẻ
+4. Nova tự chụp 1 khung hình và dừng chia sẻ
+5. Gõ câu hỏi, ví dụ: “Trong ảnh này có gì?” rồi gửi
+
+Để chức năng chụp màn hình hoạt động ổn định, chạy:
+START_NOVA_MEDIA_MAC.command
+
+Ảnh được tự nén trước khi gửi.

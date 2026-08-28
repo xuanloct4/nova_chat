@@ -1,0 +1,29 @@
+#!/bin/bash
+set -e
+cd "$(dirname "$0")"
+
+echo "🚀 DEPLOY NOVA TO FIREBASE"
+echo ""
+
+if ! command -v firebase >/dev/null 2>&1; then
+  echo "❌ Chưa có Firebase CLI."
+  read -p "Nhấn Enter để đóng..."
+  exit 1
+fi
+
+echo "Đang kiểm tra đăng nhập Firebase..."
+firebase projects:list >/dev/null
+
+echo ""
+echo "Project hiện tại:"
+firebase use
+echo ""
+read -p "Deploy Hosting + Firestore Rules + Functions? (y/N): " ANSWER
+
+if [[ "$ANSWER" == "y" || "$ANSWER" == "Y" ]]; then
+  firebase deploy --only hosting,firestore:rules,functions
+else
+  echo "Đã hủy deploy."
+fi
+
+read -p "Nhấn Enter để đóng..."

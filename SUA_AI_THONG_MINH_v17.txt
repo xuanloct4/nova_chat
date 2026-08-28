@@ -1,0 +1,9 @@
+NOVA v17 - AI LOCAL THONG MINH HON
+
+- Bo fallback offlineReply khoi chat chinh: neu Ollama loi, Nova bao ro thay vi gia lam AI.
+- Suy luan sau la 2 luot that: tao dap an -> tu kiem tra/sua -> moi hien thi.
+- Them Che do Chuyen gia 2 luot, context 24K.
+- Them nut cai Qwen3 14B; Auto uu tien model manh nhat da cai.
+- Hien model va so luot AI dang dung trong trang thai.
+
+Khuyen dung: auto + Suy luan sau 2 luot. Neu may du RAM, Qwen3 14B cho chat luong tot hon Qwen3 8B.

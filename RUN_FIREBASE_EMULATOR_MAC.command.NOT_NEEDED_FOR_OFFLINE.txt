@@ -1,0 +1,14 @@
+#!/bin/bash
+cd "$(dirname "$0")"
+
+if ! command -v firebase >/dev/null 2>&1; then
+  echo "❌ Chưa có Firebase CLI."
+  echo "Hãy chạy SETUP_AND_RUN_FIREBASE_MAC.command trước."
+  read -p "Nhấn Enter để đóng..."
+  exit 1
+fi
+
+(sleep 4; open "http://127.0.0.1:5000") &
+(sleep 5; open "http://127.0.0.1:4000") &
+
+firebase emulators:start

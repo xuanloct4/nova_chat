@@ -1,0 +1,18 @@
+NOVA — GIỌNG MAC LOCAL
+
+Nova ưu tiên giọng macOS thay vì Web Speech của trình duyệt.
+
+CÁCH DÙNG
+1. Chạy START_NOVA_LOCAL_AI_MAC.command.
+2. Vào Nova > Cài đặt giọng nói.
+3. Ở mục “🍎 Giọng Mac Local”, chọn giọng.
+4. Đặt tốc độ khoảng 140–165 từ/phút.
+5. Bấm “Nghe thử giọng Mac”.
+
+Nếu danh sách không có giọng tiếng Việt đẹp:
+- mở System Settings của macOS
+- tìm phần Accessibility / Spoken Content / System Voice
+- tải thêm giọng chất lượng cao nếu máy cho phép
+- mở lại Nova
+
+Nova không dùng API trả phí cho phần này.

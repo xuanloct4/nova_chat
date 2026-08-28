@@ -1,0 +1,5 @@
+NOVA VOICE FIX v4
+- Chọn preset ngay lập tức, có dấu ✓.
+- Ưu tiên các giọng thật khác nhau nếu máy có.
+- Nếu chỉ có 1 giọng Việt, đổi phong cách/tốc độ/cao độ để nghe khác rõ hơn.
+- Piper/macOS local nhận preset pitch.

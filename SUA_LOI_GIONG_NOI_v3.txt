@@ -1,0 +1,8 @@
+NOVA VOICE FIX v3
+
+Da sua them:
+- Voice Chat va nut Nghe thu dung chung logic chon giong tu nhien.
+- Khong con co tinh giu giong tieng Anh de doc tieng Viet khi co giong Viet phu hop.
+- Server macOS cung tu choi giong sai ngon ngu va chon lai giong phu hop.
+- Giu toc do/cao do trong khoang tu nhien hon de giam cam giac may moc.
+- Van giu nguyen Owner login va cac tinh nang Projects / Library / Archive / History / Share.

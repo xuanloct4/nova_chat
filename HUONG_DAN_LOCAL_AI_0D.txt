@@ -1,0 +1,35 @@
+NOVA LOCAL AI — 0đ API
+
+CHAT:
+- Ollama local
+- model mặc định: auto (tự chọn model mạnh nhất đã cài)
+- 3 chế độ trả lời: Nhanh / Cân bằng / Thông minh
+- Cân bằng là mặc định; Thông minh giữ nhiều lịch sử hơn và cho phép câu trả lời dài hơn
+- có thể đổi model trong 🧠 Local AI Setup
+- model có vision có thể xem ảnh/screenshot
+
+TẠO ẢNH:
+- ComfyUI local tại 127.0.0.1:8188
+- cần ít nhất 1 checkpoint trong ComfyUI
+
+TẠO VIDEO:
+- Local Basic: tạo 4 khung hình AI bằng ComfyUI rồi FFmpeg ghép MP4
+- Local Workflow: dùng workflow video ComfyUI của bạn
+
+CÁCH CHẠY MAC:
+1. SETUP_NOVA_LOCAL_AI_MAC.command
+2. Mở ComfyUI nếu muốn tạo ảnh/video
+3. START_NOVA_LOCAL_AI_MAC.command
+4. Nova mở tại http://127.0.0.1:8788/OWNER_DEMO_GIA_MOI.html
+
+Không cần OpenAI API key.
+Model lần đầu vẫn cần Internet để tải về.
+Không có AI nào đảm bảo trả lời được mọi câu hỏi; chất lượng phụ thuộc model và máy.
+
+NOVA LOCAL AI v5:
+- hiểu ngữ cảnh dài hơn (tối đa 24/40/60 tin nhắn theo chế độ)
+- system prompt tự nhiên hơn cho tiếng Việt và tiếng Anh
+- giảm lặp câu bằng repeat penalty
+- giới hạn context để model 4B không bị ngập lịch sử
+- tự liệt kê model Ollama đã cài trong ô chọn model
+- timeout rõ ràng nếu model chạy quá lâu

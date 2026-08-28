@@ -1,0 +1,12 @@
+NOVA v9 — SỬA GIỌNG TIẾNG VIỆT
+
+- Không tự dùng Piper cho tiếng Việt nữa.
+- Mặc định ưu tiên Microsoft Vietnamese Neural: Hoài My (nữ) và Nam Minh (nam).
+- Không cần API key; cần Internet khi đọc.
+- Offline: chỉ dùng macOS nếu máy có giọng vi-VN thật.
+- Không bao giờ lấy giọng tiếng Anh đọc tiếng Việt nữa.
+- Piper vẫn giữ làm lựa chọn offline thủ công, nhưng được ghi rõ chất lượng thấp hơn.
+- Giảm pitch mạnh vì biến đổi pitch lớn làm thanh điệu tiếng Việt nghe sai/ngọng.
+
+Mở: START_NOVA_LOCAL_AI_MAC.command
+Nếu Neural chưa được cài tự động: chạy CAI_GIONG_VIET_TU_NHIEN_MAC.command

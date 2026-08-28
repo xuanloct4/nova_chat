@@ -1,0 +1,38 @@
+#!/bin/bash
+set -e
+cd "$(dirname "$0")"
+
+echo ""
+echo "🔥 NOVA FIREBASE SETUP"
+echo "======================"
+echo ""
+
+if ! command -v node >/dev/null 2>&1; then
+  echo "❌ Chưa có Node.js."
+  echo "Cài Node.js trước rồi chạy lại file này."
+  read -p "Nhấn Enter để đóng..."
+  exit 1
+fi
+
+if ! command -v firebase >/dev/null 2>&1; then
+  echo "📦 Đang cài Firebase CLI..."
+  npm install -g firebase-tools
+fi
+
+if [ ! -d "functions/node_modules" ]; then
+  echo "📦 Đang cài thư viện Cloud Functions..."
+  (cd functions && npm install)
+fi
+
+echo ""
+echo "✅ Firebase CLI: $(firebase --version)"
+echo ""
+echo "Nếu bạn muốn dùng Firebase project thật:"
+echo "  1) chạy: firebase login"
+echo "  2) chạy: firebase use --add"
+echo ""
+echo "Nếu chỉ muốn thử ngay bằng Emulator thì không cần project thật."
+echo ""
+read -p "Nhấn Enter để chạy Firebase Emulator..."
+
+firebase emulators:start

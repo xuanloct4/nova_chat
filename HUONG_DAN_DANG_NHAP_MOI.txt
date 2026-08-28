@@ -1,0 +1,16 @@
+NOVA — MÀN HÌNH ĐĂNG NHẬP / ĐĂNG KÝ MỚI
+
+BẢN WEB FIREBASE THẬT
+1. Deploy/chạy bằng Firebase Hosting hoặc Firebase Emulator.
+2. Bật Authentication > Email/Password.
+3. Bật Google provider nếu muốn dùng “Tiếp tục với Google”.
+4. Người dùng mở Nova sẽ thấy màn hình đăng nhập toàn màn hình.
+5. Chọn Đăng nhập hoặc Đăng ký.
+
+OWNER DEMO
+1. Mở OWNER_DEMO_GIA_MOI.html.
+2. Giao diện đăng nhập/đăng ký vẫn hiện như bản thật.
+3. Bấm “👑 Vào Owner Demo” để vào app ngay.
+4. Email/Google trong Owner Demo không tạo tài khoản Firebase thật.
+
+Mật khẩu đăng ký cần ít nhất 6 ký tự và nhập lại khớp.

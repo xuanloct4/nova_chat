@@ -1,0 +1,6 @@
+NOVA v8 - SỬA NÚT CÁ NHÂN HOÁ
+
+- Sửa lỗi render() xóa #welcome rồi truy cập lại phần tử đã bị xóa, khiến JavaScript dừng giữa chừng.
+- Giữ #welcome trong DOM và chỉ xóa các tin nhắn cũ khi render.
+- Thêm handler dự phòng trực tiếp cho nút Cá nhân hoá.
+- Giữ nguyên Local AI, giọng nói, favicon và bố cục v7.

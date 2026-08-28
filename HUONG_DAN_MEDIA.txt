@@ -1,0 +1,24 @@
+NOVA MEDIA STUDIO
+
+Tạo ảnh:
+- GPT-Image-2
+- 1024x1024, 1536x1024, 1024x1536
+- Low / Medium / High
+
+Tạo video:
+- Sora 2 / Sora 2 Pro
+- 4 / 8 / 12 giây
+- ngang / dọc
+- Có tiến trình và nút tải video
+
+CÁCH CHẠY OWNER TRÊN MAC:
+1. Giải nén ZIP.
+2. Bấm START_NOVA_MEDIA_MAC.command.
+3. Lần đầu dán OPENAI_API_KEY.
+4. Nova mở ở http://localhost:8788/OWNER_DEMO_GIA_MOI.html
+5. Bấm ✨ Tạo ảnh & video.
+
+LƯU Ý:
+- OpenAI API có chi phí sử dụng riêng.
+- Sora API hiện deprecated và dự kiến ngừng 24/09/2026.
+- Khi deploy Firebase, public app dùng các endpoint /api/media/* trong Cloud Function.

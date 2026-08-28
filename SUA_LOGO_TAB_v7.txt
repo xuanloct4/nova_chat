@@ -1,0 +1,6 @@
+NOVA v7 - sửa logo trên tab trình duyệt
+
+- Thêm favicon.png (64x64) từ chính logo Nova.
+- Gắn favicon vào OWNER_DEMO_GIA_MOI.html.
+- Thêm ?v=7 để tránh Chrome dùng cache favicon cũ.
+- Gắn favicon cho public/index.html.

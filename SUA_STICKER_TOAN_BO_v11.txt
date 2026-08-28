@@ -1,0 +1,7 @@
+NOVA v11 - CLEAN UI TOAN BO
+
+- Xoa emoji/sticker trang tri tren toan bo giao dien Nova.
+- Cac nut chi co emoji duoc doi sang chu: Hien, Giong, API, Web, Doc, Anh, Man hinh, Mic.
+- Trang thai Voice Chat dung chu Mic/Nghi/Noi/Nghe thay emoji.
+- Web toggle dung Web / Web ✓.
+- Tin nhan Local AI tiep tuc duoc loc emoji/flag truoc khi hien thi.

@@ -1,0 +1,12 @@
+NOVA v16
+
+- Thêm nút Xóa chat hiển thị trực tiếp trên thanh trên cùng.
+- Thêm nút ba chấm cho từng chat trong Lịch sử để xóa chat cụ thể.
+- Mặc định Local AI dùng model=auto và profile=smart.
+- auto tự chọn model mạnh nhất đã cài trong Ollama.
+- Thêm chế độ Suy luận sâu (context 16K, tối đa 90 tin nhắn, thinking khi model hỗ trợ).
+- Thêm nút cài Qwen3 8B trực tiếp từ Local AI Setup.
+- Sửa Web Search để luồng chat chính thật sự gửi webSearch vào server.
+- Sửa Suy nghĩ lại không còn cắt cứng 24 tin nhắn.
+
+Lưu ý: chất lượng AI local phụ thuộc mạnh vào model. gemma3:4b nhẹ nhưng yếu hơn Qwen3 8B/14B hoặc các model lớn hơn.

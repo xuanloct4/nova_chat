@@ -1,0 +1,29 @@
+NOVA OFFLINE — KHÔNG CẦN API, KHÔNG MẤT TIỀN API
+
+MAC
+1. Giải nén ZIP.
+2. Bấm START_NOVA_OFFLINE_MAC.command.
+3. Nova mở ở http://127.0.0.1:8765/OWNER_DEMO_GIA_MOI.html
+4. Đăng ký tài khoản Offline hoặc chọn Khách / Owner Offline.
+
+WINDOWS
+1. Giải nén ZIP.
+2. Bấm START_NOVA_OFFLINE_WINDOWS.bat.
+
+BẢN OFFLINE LÀM ĐƯỢC
+- chat theo câu trả lời đã lập trình
+- từ vựng cơ bản
+- phép tính đơn giản
+- ngày/giờ
+- giọng đọc
+- voice chat
+- lưu/xóa chat
+- gửi ảnh và screenshot để lưu trong chat
+
+BẢN OFFLINE KHÔNG LÀM ĐƯỢC
+- trả lời mọi câu hỏi như ChatGPT
+- hiểu nội dung ảnh thật sự
+- tạo ảnh/video AI
+- tìm web bằng AI
+
+Không cần OpenAI API key.

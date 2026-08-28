@@ -1,0 +1,13 @@
+NOVA LOCAL AI v5 — ĐÃ SỬA
+
+1. Thêm 3 chế độ: Nhanh / Cân bằng / Thông minh.
+2. Nhớ ngữ cảnh hội thoại tốt hơn: tối đa 24 / 40 / 60 tin nhắn.
+3. Prompt hệ thống mới để trả lời tiếng Việt tự nhiên, bớt máy móc và bớt lặp.
+4. Cấu hình Ollama tốt hơn: top_p, top_k, repeat_penalty, num_ctx, num_predict.
+5. Giới hạn lịch sử theo ngân sách ký tự để model nhỏ không bị quá tải.
+6. Ảnh đính kèm được giới hạn hợp lý để không làm đầy context.
+7. Local AI Setup tự hiện danh sách model Ollama đã cài.
+8. Timeout 180 giây với thông báo dễ hiểu nếu model quá chậm.
+9. Giữ nguyên toàn bộ sửa lỗi Owner + giọng nói v4.
+
+Mặc định vẫn dùng gemma3:4b để không bắt tải model mới.
