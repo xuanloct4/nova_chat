@@ -1,0 +1,10 @@
+NOVA v18 - AI THONG MINH HON (ADAPTIVE)
+
+- Che do Thong minh tu bat 2 luot khi cau hoi kho: toan, code, phan tich, cau dai, nhieu buoc.
+- Cau chao ngan van tra loi 1 luot nhanh.
+- Loc thinking/reasoning bi ro ri tu model Qwen3 truoc khi hien thi.
+- Mac dinh: auto + Thong minh.
+- Nut "Tu chon model manh nhat" chon Thong minh thay vi Suy luan sau.
+- Cloud API (Firebase): system prompt chinh xac hon cho toan/code/nhieu buoc.
+
+Khuyen dung: auto + Thong minh. Cau rat kho hoac can chat luong toi da: Suy luan sau / Chuyen gia 2 luot + Qwen3 14B.

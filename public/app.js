@@ -1098,6 +1098,64 @@ function renderMessage(m,index){
 }
 let typingTimer=null;
 let typingStartedAt=0;
+let typingPhaseTimers=[];
+const NOVA_THINKING_MARK='<span class="nova-thinking-mark" aria-hidden="true"><svg class="nova-think-svg" viewBox="0 0 20 20" fill="none" aria-hidden="true"><g class="nova-think-spin"><circle cx="10" cy="10" r="6.6" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-dasharray="11 15"/></g><g class="nova-think-spin nova-think-spin-b"><circle cx="10" cy="10" r="4.4" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-dasharray="7 11"/></g><circle class="nova-think-core" cx="10" cy="10" r="2.35" fill="currentColor"/></svg></span>';
+const NOVA_THINKING_MARK_VOICE='<svg class="nova-think-svg nova-think-svg--voice" viewBox="0 0 20 20" fill="none" aria-hidden="true"><g class="nova-think-spin"><circle cx="10" cy="10" r="6.6" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-dasharray="11 15"/></g><g class="nova-think-spin nova-think-spin-b"><circle cx="10" cy="10" r="4.4" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-dasharray="7 11"/></g><circle class="nova-think-core" cx="10" cy="10" r="2.35" fill="currentColor"/></svg>';
+
+function thinkingPhasesForPublic(profile,complex=false){
+  if(profile==="genius")return [
+    {at:0,label:"Đang suy nghĩ lượt 1/3"},
+    {at:12000,label:"Đang kiểm tra lại lượt 2/3"},
+    {at:45000,label:"Đang hoàn thiện lượt 3/3"}
+  ];
+  if(profile==="ultra"||profile==="deep")return [
+    {at:0,label:"Đang suy nghĩ"},
+    {at:10000,label:"Đang kiểm tra lại câu trả lời"}
+  ];
+  if(profile==="smart"&&complex)return [
+    {at:0,label:"Đang suy nghĩ"},
+    {at:8000,label:"Đang kiểm tra câu khó"}
+  ];
+  return [
+    {at:0,label:"Đang suy nghĩ"},
+    {at:6000,label:"Đang xử lý câu trả lời"},
+    {at:18000,label:"Sắp xong"}
+  ];
+}
+
+function isPublicComplexQuery(text){
+  const t=String(text||"").trim();
+  if(!t)return false;
+  if(t.length<24&&/^(chào|hello|hi|xin chào|cảm ơn|thanks|ok)[!.?\s]*$/i.test(t))return false;
+  if(t.length>260)return true;
+  return /\b(giải|phân tích|so sánh|tính|code|lập trình|tại sao|làm sao)\b/i.test(t)||/\d+\s*[\+\-\*\/]\s*\d+/.test(t);
+}
+
+function updateTypingLabel(label="Đang suy nghĩ"){
+  const t=document.querySelector("#typing .thinking-text");
+  if(t)t.textContent=label;
+}
+
+function stopTypingPhases(){
+  typingPhaseTimers.forEach(x=>clearTimeout(x));
+  typingPhaseTimers=[];
+}
+
+function startTypingPhases(profile="cloud",complex=false){
+  stopTypingPhases();
+  for(const p of thinkingPhasesForPublic(profile,complex)){
+    typingPhaseTimers.push(setTimeout(()=>updateTypingLabel(p.label),p.at));
+  }
+}
+
+async function resolvePublicThinkingProfile(){
+  if(location.hostname!=="127.0.0.1"&&location.hostname!=="localhost")return "cloud";
+  try{
+    const r=await fetch("/api/local/status",{cache:"no-store"});
+    const d=await r.json();
+    return d?.chat?.profile||"smart";
+  }catch{return "smart"}
+}
 
 function addTyping(label="Đang suy nghĩ"){
   removeTyping();
@@ -1111,7 +1169,7 @@ function addTyping(label="Đang suy nghĩ"){
     <div class="msg-avatar"><img src="/logo.png" alt="Nova"></div>
     <div class="msg-body">
       <div class="nova-public-thinking">
-        <span class="thinking-brain">🧠</span>
+        ${NOVA_THINKING_MARK}
         <span class="thinking-text">${escapeHTML(label)}</span>
         <span class="typing"><i></i><i></i><i></i></span>
         <span class="thinking-elapsed">0.0s</span>
@@ -1130,6 +1188,7 @@ function addTyping(label="Đang suy nghĩ"){
 }
 
 function removeTyping(){
+  stopTypingPhases();
   if(typingTimer){
     clearInterval(typingTimer);
     typingTimer=null;
@@ -1159,7 +1218,10 @@ async function send(textOverride=null){
   el.prompt.value="";state.attachments=[];renderTray();autoGrow();render();
   await saveChat(c).catch(()=>{});
 
-  state.busy=true;el.send.disabled=true;addTyping();
+  state.busy=true;el.send.disabled=true;
+  const thinkProfile=await resolvePublicThinkingProfile();
+  addTyping();
+  startTypingPhases(thinkProfile,isPublicComplexQuery(text));
   try{
     const data=await authFetch("/api/chat",{
       method:"POST",
@@ -1200,7 +1262,9 @@ async function regenerate(index){
 
   state.busy=true;
   el.send.disabled=true;
+  const rethinkProfile=await resolvePublicThinkingProfile();
   addTyping("Đang suy nghĩ lại");
+  startTypingPhases(rethinkProfile,true);
 
   try{
     const context=c.messages.slice(0,index).slice(-30);
@@ -1356,7 +1420,10 @@ function setVoiceChatVisual(mode,stateText,transcript=""){
   if(!orb)return;
   orb.classList.remove("listening","thinking","speaking");
   if(mode)orb.classList.add(mode);
-  if(icon)icon.textContent=mode==="listening"?"🎤":mode==="thinking"?"🧠":mode==="speaking"?"🔊":"🎧";
+  if(icon){
+    if(mode==="thinking")icon.innerHTML=NOVA_THINKING_MARK_VOICE;
+    else icon.textContent=mode==="listening"?"🎤":mode==="speaking"?"🔊":"🎧";
+  }
   $("#voiceChatState").textContent=stateText||"Sẵn sàng";
   if(transcript)$("#voiceChatTranscript").textContent=transcript;
 }
@@ -1402,6 +1469,9 @@ async function processVoiceConversation(text){
   v.processing=true;
   stopVoiceRecognition();
   setVoiceChatVisual("thinking","Nova đang suy nghĩ...",text);
+  const voiceProfile=await resolvePublicThinkingProfile();
+  addTyping("Đang suy nghĩ từ giọng nói");
+  startTypingPhases(voiceProfile,isPublicComplexQuery(text));
 
   const c=currentChat();
   c.messages.push({role:"user",text,files:[]});
@@ -1424,6 +1494,7 @@ async function processVoiceConversation(text){
     answer="Mình chưa trả lời được: "+(e.message||"lỗi kết nối");
   }
 
+  removeTyping();
   c.messages.push({role:"assistant",text:answer,files:[]});
   c.updatedAt=Date.now();
   render();

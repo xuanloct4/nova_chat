@@ -416,28 +416,123 @@ html[data-theme="dark"] .auth-primary{background:#fff;color:#111827}
   .plan-feature-grid .plan-card{min-height:auto}
 }
 
-/* ===== CHATGPT-LIKE THINKING STATUS ===== */
+/* ===== CHATGPT-LIKE THINKING STATUS (neon glossy) ===== */
+.nova-thinking-mark{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:18px;
+  height:18px;
+  color:#a78bfa;
+  flex-shrink:0;
+  filter:drop-shadow(0 0 5px rgba(124,58,237,.65)) drop-shadow(0 0 9px rgba(34,211,238,.35))
+}
 .nova-public-thinking{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
   display:flex;
   align-items:center;
   gap:8px;
   width:max-content;
   max-width:min(520px,82vw);
-  padding:9px 12px;
-  border:1px solid var(--line);
-  border-radius:15px;
-  background:var(--panel);
+  padding:10px 14px;
+  border:1px solid rgba(124,58,237,.26);
+  border-radius:999px;
   color:var(--muted);
-  animation:novaThinkingEnterPublic .18s ease-out
+  background:linear-gradient(135deg,color-mix(in srgb,var(--panel) 86%,#ede9fe 14%),color-mix(in srgb,var(--panel) 82%,#ecfeff 18%));
+  box-shadow:
+    0 0 0 1px rgba(124,58,237,.12),
+    0 0 18px rgba(124,58,237,.22),
+    0 0 34px rgba(34,211,238,.14),
+    inset 0 1px 0 rgba(255,255,255,.18),
+    inset 0 -1px 0 rgba(124,58,237,.06);
+  animation:novaThinkingEnterPublic .18s ease-out,novaThinkNeonPulsePublic 2.6s ease-in-out infinite
 }
-.nova-public-thinking .thinking-brain{
-  display:inline-block;
-  animation:novaBrainPulsePublic 1.1s ease-in-out infinite
+.nova-public-thinking::before{
+  content:"";
+  position:absolute;
+  inset:-1px;
+  border-radius:inherit;
+  padding:1px;
+  background:linear-gradient(120deg,#7c3aed,#22d3ee,#c084fc,#06b6d4,#8b5cf6);
+  background-size:220% 220%;
+  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+  mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor;
+  mask-composite:exclude;
+  opacity:.86;
+  z-index:-1;
+  animation:novaThinkNeonBorderPublic 3s ease-in-out infinite
+}
+.nova-public-thinking::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+  background:linear-gradient(180deg,rgba(255,255,255,.2) 0%,rgba(255,255,255,.04) 40%,transparent 72%);
+  pointer-events:none
+}
+html[data-theme="dark"] .nova-public-thinking{
+  border-color:rgba(34,211,238,.22);
+  background:linear-gradient(135deg,color-mix(in srgb,var(--panel) 70%,#1e1b4b 30%),color-mix(in srgb,var(--panel) 66%,#0c4a6e 34%));
+  box-shadow:
+    0 0 0 1px rgba(34,211,238,.1),
+    0 0 22px rgba(124,58,237,.34),
+    0 0 44px rgba(34,211,238,.2),
+    inset 0 1px 0 rgba(255,255,255,.08)
+}
+.nova-public-thinking .nova-thinking-mark .nova-think-svg{
+  width:17px;
+  height:17px
+}
+.nova-thinking-mark .nova-think-core,
+.nova-public-thinking .nova-think-core{
+  animation:novaThinkPulsePublic 1.15s ease-in-out infinite;
+  transform-origin:center
+}
+.nova-thinking-mark .nova-think-spin,
+.nova-public-thinking .nova-think-spin{
+  transform-origin:10px 10px;
+  animation:novaThinkRingPublic 1.25s linear infinite
+}
+.nova-thinking-mark .nova-think-spin-b,
+.nova-public-thinking .nova-think-spin-b{
+  animation-duration:1.85s;
+  animation-direction:reverse;
+  opacity:.42
+}
+.nova-think-svg--voice{
+  width:42px;
+  height:42px;
+  color:#fff;
+  display:block;
+  filter:drop-shadow(0 0 8px rgba(167,139,250,.75)) drop-shadow(0 0 14px rgba(34,211,238,.45))
+}
+@keyframes novaThinkPulsePublic{
+  0%,100%{opacity:1}
+  50%{opacity:.62}
+}
+@keyframes novaThinkRingPublic{
+  to{transform:rotate(360deg)}
+}
+@keyframes novaThinkNeonPulsePublic{
+  0%,100%{
+    box-shadow:0 0 0 1px rgba(124,58,237,.12),0 0 18px rgba(124,58,237,.22),0 0 34px rgba(34,211,238,.14),inset 0 1px 0 rgba(255,255,255,.18)
+  }
+  50%{
+    box-shadow:0 0 0 1px rgba(34,211,238,.18),0 0 26px rgba(124,58,237,.36),0 0 48px rgba(34,211,238,.24),inset 0 1px 0 rgba(255,255,255,.24)
+  }
+}
+@keyframes novaThinkNeonBorderPublic{
+  0%,100%{background-position:0% 50%;opacity:.74}
+  50%{background-position:100% 50%;opacity:1}
 }
 .nova-public-thinking .thinking-text{
   color:var(--text);
   font-size:12px;
-  font-weight:800
+  font-weight:800;
+  text-shadow:0 0 12px rgba(124,58,237,.18)
 }
 .nova-public-thinking .typing{
   padding:0;
@@ -445,13 +540,16 @@ html[data-theme="dark"] .auth-primary{background:#fff;color:#111827}
 }
 .nova-public-thinking .typing i{
   width:5px;
-  height:5px
+  height:5px;
+  background:linear-gradient(135deg,#a78bfa,#22d3ee);
+  box-shadow:0 0 6px rgba(124,58,237,.42);
+  opacity:.8
 }
 .nova-public-thinking .thinking-elapsed{
   min-width:31px;
   font-size:9px;
   font-variant-numeric:tabular-nums;
-  color:var(--muted)
+  color:color-mix(in srgb,var(--muted) 70%,#22d3ee 30%)
 }
 @keyframes novaBrainPulsePublic{
   0%,100%{transform:scale(1)}

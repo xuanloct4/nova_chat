@@ -34,12 +34,19 @@ const DEFAULT_CONFIG={
   profile:"smart"
 };
 const CHAT_PROFILES={
-  fast:{temperature:.38,context:4096,maxTokens:900,historyMessages:24,label:"Nhanh",think:false,review:false},
-  balanced:{temperature:.34,context:8192,maxTokens:1700,historyMessages:45,label:"Cân bằng",think:false,review:false},
-  smart:{temperature:.28,context:12288,maxTokens:2600,historyMessages:70,label:"Thông minh",think:false,review:false},
-  deep:{temperature:.22,context:16384,maxTokens:3600,historyMessages:90,label:"Suy luận sâu 2 lượt",think:true,review:true},
-  ultra:{temperature:.18,context:24576,maxTokens:5000,historyMessages:120,label:"Chuyên gia 2 lượt",think:true,review:true}
+  fast:{temperature:.38,context:4096,maxTokens:900,historyMessages:24,label:"Nhanh",think:false,review:false,adaptiveReview:false,polish:false},
+  balanced:{temperature:.34,context:8192,maxTokens:1700,historyMessages:45,label:"Cân bằng",think:false,review:false,adaptiveReview:false,polish:false},
+  smart:{temperature:.28,context:12288,maxTokens:2600,historyMessages:70,label:"Thông minh",think:false,review:false,adaptiveReview:true,polish:false},
+  deep:{temperature:.22,context:16384,maxTokens:3600,historyMessages:90,label:"Suy luận sâu 2 lượt",think:true,review:true,adaptiveReview:false,polish:false},
+  ultra:{temperature:.18,context:24576,maxTokens:5000,historyMessages:120,label:"Chuyên gia 2 lượt",think:true,review:true,adaptiveReview:false,polish:false},
+  genius:{temperature:.10,context:32768,maxTokens:6500,historyMessages:160,label:"Siêu trí tuệ 3 lượt",think:true,review:true,adaptiveReview:false,polish:true}
 };
+const RECOMMENDED_MODELS=[
+  {id:"qwen3:32b",label:"Qwen3 32B",note:"Mạnh nhất cho đa số máy đủ RAM"},
+  {id:"qwen3:14b",label:"Qwen3 14B",note:"Cân bằng RAM/chất lượng"},
+  {id:"deepseek-r1:14b",label:"DeepSeek-R1 14B",note:"Suy luận/logic rất tốt"},
+  {id:"qwen3:8b",label:"Qwen3 8B",note:"Nhẹ, dùng được trên máy yếu"}
+];
 function normalizeConfig(raw){
   const x=raw&&typeof raw==="object"?raw:{};
   const model=String(x.model||DEFAULT_CONFIG.model).trim().slice(0,120)||DEFAULT_CONFIG.model;
@@ -63,6 +70,47 @@ async function body(req,limit=12_000_000){let s="";for await(const c of req){s+=
 async function fetchTimeout(url,opts={},ms=4000){const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);try{return await fetch(url,{...opts,signal:c.signal})}finally{clearTimeout(t)}}
 function imageB64(s){const m=String(s||"").match(/^data:image\/[^;]+;base64,(.+)$/);return m?m[1]:null}
 function safeText(v,max=18000){return String(v||"").slice(0,max)}
+function getLatestUserText(messages){
+  const arr=Array.isArray(messages)?messages:[];
+  for(let i=arr.length-1;i>=0;i--){
+    const m=arr[i];
+    if(m?.role==="user")return safeText(m.content||m.text,4000).trim();
+  }
+  return "";
+}
+function isComplexQuery(text){
+  const t=String(text||"").trim();
+  if(!t)return false;
+  if(t.length<24&&/^(chào|hello|hi|xin chào|cảm ơn|thanks|ok|ừ|vâng|bye)[!.?\s]*$/i.test(t))return false;
+  if(t.length>260)return true;
+  if((t.match(/\?/g)||[]).length>=2)return true;
+  const patterns=[
+    /\b\d+\s*[\+\-\*\/\^%]\s*\d+/,
+    /[=<>]{1,2}\s*\d+/,
+    /\b(code|function|class|import|def |const |let |var |console\.|sql|python|javascript|typescript|html|css|api|bug|lỗi|debug)\b/i,
+    /\b(giải|giải thích|phân tích|so sánh|chứng minh|tính|viết|sửa|refactor|optimize|implement|lập trình|thuật toán|algorithm)\b/i,
+    /\b(tại sao|how to|làm sao|step by step|từng bước|chi tiết)\b/i,
+    /```[\s\S]*```/,
+    /\b(sai|rất tệ|wrong|incorrect|không đúng|suy nghĩ lại)\b/i
+  ];
+  return patterns.some(rx=>rx.test(t));
+}
+function sanitizeModelOutput(raw){
+  let text=String(raw||"").trim();
+  const strip=(open,close)=>{
+    const esc=(x)=>x.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+    text=text.replace(new RegExp(esc(open)+"[\\s\\S]*?"+esc(close),"gi"),"").trim();
+    text=text.replace(new RegExp(esc(open)+"[\\s\\S]*$","gi"),"").trim();
+  };
+  strip("<" + "think" + ">", "</" + "think" + ">");
+  strip("<" + "redacted_reasoning" + ">", "</" + "redacted_reasoning" + ">");
+  return text.trim();
+}
+function extractModelText(d){
+  const content=sanitizeModelOutput(d?.message?.content||"");
+  if(content)return content;
+  return "";
+}
 
 function flattenRelatedTopics(items,out=[]){
   for(const item of (Array.isArray(items)?items:[])){
@@ -107,7 +155,8 @@ function modelQualityScore(name){
   let family=55;
   if(s.includes("gpt-oss"))family=118;
   else if(s.includes("qwen3"))family=116;
-  else if(s.includes("deepseek-r1"))family=111;
+  else if(s.includes("devstral"))family=114;
+  else if(s.includes("deepseek-r1"))family=113;
   else if(s.includes("llama3.3"))family=108;
   else if(s.includes("gemma3"))family=106;
   else if(s.includes("llama3.1"))family=103;
@@ -115,7 +164,41 @@ function modelQualityScore(name){
   else if(s.includes("mistral"))family=96;
   const b=modelParamBillions(s);
   // Parameter count matters a lot for local answer quality. Cap it so a huge but poor family does not dominate forever.
-  return family+Math.min(b,40)*5+(b>=7?10:0)+(b>=12?12:0)+(b>=20?10:0);
+  return family+Math.min(b,40)*5+(b>=7?10:0)+(b>=12?12:0)+(b>=20?14:0)+(b>=30?8:0);
+}
+function profileAfterInstall(model){
+  const s=String(model||"").toLowerCase();
+  const b=modelParamBillions(s);
+  if(/qwen3:32b|deepseek-r1:14|llama3\.3:70|gpt-oss/.test(s)||b>=24)return "genius";
+  if(/qwen3:14b|deepseek-r1|devstral|llama3\.3/.test(s)||b>=12)return "ultra";
+  return "smart";
+}
+function tuneProfileForHardware(profile,modelName){
+  const b=modelParamBillions(modelName);
+  if(b<20)return {...profile};
+  const scale=b>=24?{ctx:.5,tok:.42,hist:.55}:b>=14?{ctx:.65,tok:.58,hist:.7}:{ctx:.8,tok:.75,hist:.85};
+  return {
+    ...profile,
+    context:Math.max(4096,Math.round(profile.context*scale.ctx)),
+    maxTokens:Math.max(500,Math.round(profile.maxTokens*scale.tok)),
+    historyMessages:Math.max(18,Math.round(profile.historyMessages*scale.hist))
+  };
+}
+function shouldAdaptiveReview(profile,modelName,complexQuery){
+  if(!profile.adaptiveReview||!complexQuery)return false;
+  // Large local models are already slow; a second pass often doubles wait time.
+  if(modelParamBillions(modelName)>=20)return false;
+  return true;
+}
+function nextRecommendedInstall(installed){
+  const have=new Set((installed||[]).map(x=>String(x).toLowerCase()));
+  for(const m of RECOMMENDED_MODELS){
+    const id=m.id.toLowerCase();
+    const prefix=id.split(":")[0]+":";
+    if(have.has(id)||[...have].some(n=>n===id||n.startsWith(prefix)))continue;
+    return m;
+  }
+  return null;
 }
 function bestInstalledModel(names){
   return [...names].sort((a,b)=>modelQualityScore(b)-modelQualityScore(a))[0]||"";
@@ -151,7 +234,7 @@ async function status(){
     ollama:o,
     comfy:{ok:c.length>0,checkpoints:c.length,names:c},
     ffmpeg:ffmpeg(),
-    chat:{configuredModel:config.model,profile:config.profile,profileLabel:p.label,context:p.context,maxTokens:p.maxTokens,historyMessages:p.historyMessages,thinking:!!p.think,review:!!p.review}
+    chat:{configuredModel:config.model,profile:config.profile,profileLabel:p.label,context:p.context,maxTokens:p.maxTokens,historyMessages:p.historyMessages,thinking:!!p.think,review:!!p.review,adaptiveReview:!!p.adaptiveReview,polish:!!p.polish,recommendedModels:RECOMMENDED_MODELS}
   };
 }
 
@@ -463,10 +546,12 @@ function personalizationSystemText(raw){
   return parts.join("\n");
 }
 
-function novaSystemPrompt(personalization){
+function novaSystemPrompt(personalization,profileKey="smart"){
   const now=new Date();
+  const maxQuality=profileKey==="genius"||profileKey==="ultra";
   return [
     "You are Nova Local AI, a capable multilingual assistant running on the user's own computer.",
+    maxQuality?"MAXIMUM QUALITY MODE: Treat every request as high-stakes. Verify reasoning, arithmetic, code, facts, and completeness before answering. Prefer depth and correctness over brevity when the task needs it.":"",
     "Answer the user's actual request directly. Do not keep introducing yourself or mentioning that you are local unless it is relevant.",
     "Use prior messages in this conversation to resolve references and continue unfinished work. Do not pretend to remember information that is not present in the supplied conversation or personalization.",
     "For Vietnamese, write natural modern Vietnamese with correct diacritics and conversational wording. For English, use natural English. Match the user's language unless they ask for another language.",
@@ -479,14 +564,14 @@ function novaSystemPrompt(personalization){
     "Do not use emojis, stickers, pictograms, decorative symbols, or emoji-style section markers in chat replies. Keep message text visually clean. If the user explicitly asks about a specific emoji or symbol, you may mention only the symbol needed to answer that request.",
     `Computer-local date/time: ${now.toLocaleString("vi-VN")}. Treat this only as the device clock; it does not give you live web knowledge.`,
     personalizationSystemText(personalization)
-  ].join("\n\n");
+  ].filter(Boolean).join("\n\n");
 }
 
 function buildConversationMessages(rawMessages,profile){
   const input=Array.isArray(rawMessages)?rawMessages:[];
   const recent=input.slice(-profile.historyMessages);
   // Rough character budget prevents a small local model from being flooded by old chat text.
-  let budget=Math.max(14000,Math.min(32000,profile.context*3.2));
+  let budget=Math.max(14000,Math.min(profile.context>=32768?48000:32000,profile.context*3.2));
   const chosen=[];
   let imageBudget=2;
   for(let i=recent.length-1;i>=0;i--){
@@ -525,9 +610,14 @@ async function chatLocal(b){
     throw new Error(`Chưa có model ${config.model}. Chạy: ollama pull ${config.model}`);
   }
 
-  const profile=chatProfile();
   const actualModel=s.model||config.model;
-  const messages=[{role:"system",content:novaSystemPrompt(b.personalization)}];
+  const profile=tuneProfileForHardware(chatProfile(),actualModel);
+  const latestUser=getLatestUserText(b.messages);
+  const complexQuery=isComplexQuery(latestUser);
+  const useReview=!!profile.review || shouldAdaptiveReview(profile,actualModel,complexQuery);
+  const useThinking=!!profile.think || (!!profile.adaptiveReview && complexQuery && supportsThinkingModel(actualModel));
+  const usePolish=!!profile.polish;
+  const messages=[{role:"system",content:novaSystemPrompt(b.personalization,config.profile)}];
   if(b.webSearch){
     const fallbackQuery=[...(Array.isArray(b.messages)?b.messages:[])].reverse().find(x=>x?.role==="user")?.content||"";
     const web=await webSearchContext(b.webQuery||fallbackQuery);
@@ -560,7 +650,7 @@ async function chatLocal(b){
       p.options.top_k=20;
       p.options.repeat_penalty=1.04;
     }
-    if(profile.think&&supportsThinkingModel(actualModel))p.think=true;
+    if(useThinking&&supportsThinkingModel(actualModel))p.think=true;
     return p;
   };
   const run=async(payload,timeoutMs)=>{
@@ -577,18 +667,18 @@ async function chatLocal(b){
     }
     const d=await r.json();
     if(!r.ok)throw new Error(d?.error||"Ollama chat lỗi.");
-    const text=String(d?.message?.content||"").trim();
+    const text=extractModelText(d);
     if(!text)throw new Error("Model không trả về nội dung. Hãy thử gửi lại câu hỏi hoặc đổi model.");
     return {text,data:d};
   };
 
-  const first=await run(makePayload(messages,false),profile.think?360_000:240_000);
+  const first=await run(makePayload(messages,false),useThinking?480_000:240_000);
   let finalText=first.text;
   let second=null;
+  let third=null;
 
-  // v17: deep/ultra are genuinely two-pass. The second pass sees the original conversation + draft,
-  // then returns only a corrected final answer. This is slower but catches many 8B/14B mistakes.
-  if(profile.review){
+  // deep/ultra/genius: multi-pass. smart: adaptive review on hard questions only.
+  if(useReview){
     const reviewMessages=[
       ...messages,
       {role:"assistant",content:first.text},
@@ -601,24 +691,46 @@ async function chatLocal(b){
       ].join(" ")}
     ];
     try{
-      second=await run(makePayload(reviewMessages,true),420_000);
+      second=await run(makePayload(reviewMessages,true),480_000);
       if(second.text)finalText=second.text;
     }catch{
-      // A failed review must not discard a valid first-pass answer.
       second=null;
     }
   }
 
+  if(usePolish&&finalText){
+    const polishMessages=[
+      ...messages,
+      {role:"assistant",content:finalText},
+      {role:"user",content:[
+        "NOVA FINAL POLISH.",
+        "Improve clarity, structure, and completeness of the answer above while keeping every correct fact.",
+        "Fix any remaining small errors. Do not mention this polish step.",
+        "Return ONLY the final polished answer for the user."
+      ].join(" ")}
+    ];
+    try{
+      third=await run(makePayload(polishMessages,true),420_000);
+      if(third.text)finalText=third.text;
+    }catch{
+      third=null;
+    }
+  }
+
+  const passCount=1+(second?1:0)+(third?1:0);
   return {
     text:finalText,
     model:actualModel,
     profile:config.profile,
     stats:{
-      promptTokens:(first.data?.prompt_eval_count||0)+(second?.data?.prompt_eval_count||0),
-      outputTokens:(first.data?.eval_count||0)+(second?.data?.eval_count||0),
-      usedThinking:!!(profile.think&&supportsThinkingModel(actualModel)),
-      passes:second?2:1,
-      reviewed:!!second
+      promptTokens:(first.data?.prompt_eval_count||0)+(second?.data?.prompt_eval_count||0)+(third?.data?.prompt_eval_count||0),
+      outputTokens:(first.data?.eval_count||0)+(second?.data?.eval_count||0)+(third?.data?.eval_count||0),
+      usedThinking:!!(useThinking&&supportsThinkingModel(actualModel)),
+      passes:passCount,
+      reviewed:!!second,
+      polished:!!third,
+      adaptiveReview:!!(profile.adaptiveReview&&complexQuery),
+      complexQuery
     }
   };
 }
@@ -887,7 +999,12 @@ function startModelInstall(model){
   child.stdout?.on("data",onData);child.stderr?.on("data",onData);
   child.on("error",e=>{modelInstallJob={...modelInstallJob,status:"error",message:e.message||"Không chạy được Ollama."}});
   child.on("close",code=>{
-    if(code===0){config=normalizeConfig({model:m,profile:"deep"});saveConfig();modelInstallJob={...modelInstallJob,status:"done",message:"Cài xong và đã chọn chế độ Suy luận sâu."}}
+    if(code===0){
+      const picked=profileAfterInstall(m);
+      config=normalizeConfig({model:m,profile:picked});
+      saveConfig();
+      modelInstallJob={...modelInstallJob,status:"done",message:`Cài xong. Nova chọn chế độ ${CHAT_PROFILES[picked]?.label||picked}.`};
+    }
     else if(modelInstallJob.status==="running")modelInstallJob={...modelInstallJob,status:"error",message:modelInstallJob.message||`ollama pull thoát với mã ${code}`};
   });
   return modelInstallJob;
@@ -968,6 +1085,17 @@ http.createServer(async(req,res)=>{
       return json(res,200,{ok:true});
     }
     if(u.pathname==="/api/local/status")return json(res,200,await status());
+    if(u.pathname==="/api/local/max-intelligence"&&req.method==="POST"){
+      config=normalizeConfig({model:"auto",profile:"genius"});
+      saveConfig();
+      const st=await status();
+      return json(res,200,{ok:true,model:config.model,profile:config.profile,profileLabel:chatProfile().label,bestModel:st.ollama?.bestModel||""});
+    }
+    if(u.pathname==="/api/local/recommended-model"&&req.method==="GET"){
+      const st=await ollamaStatus();
+      const next=nextRecommendedInstall(st.models||[]);
+      return json(res,200,{next,bestInstalled:st.bestModel||bestInstalledModel(st.models||[]),models:RECOMMENDED_MODELS});
+    }
     if(u.pathname==="/api/local/model-install"&&req.method==="POST"){
       const b=await body(req,100_000);
       return json(res,202,startModelInstall(b.model||"qwen3:8b"));

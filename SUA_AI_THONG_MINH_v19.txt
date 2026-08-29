@@ -1,0 +1,11 @@
+NOVA v19 - AI THONG MINH NHAT CO THE
+
+- Them che do Siêu trí tuệ 3 lượt (genius): thinking + kiểm tra + polish cuối.
+- Context 32K, 160 tin nhắn, 6500 token output.
+- Nut Bật thông minh MAX: auto + Siêu trí tuệ.
+- Them nut cai Qwen3 32B, DeepSeek-R1 14B, Cài model đề xuất tiếp theo.
+- Auto chon profile sau khi cai model: 24B+ -> genius, 12B+ -> ultra.
+- Model devstral/24B duoc uu tien cao hon trong auto.
+- API moi: POST /api/local/max-intelligence, GET /api/local/recommended-model
+
+Khuyen dung MAX: Bật thông minh MAX + cai Qwen3 32B (can RAM lon) hoac dung devstral 24B neu da co.

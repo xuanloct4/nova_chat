@@ -176,7 +176,7 @@ async function callOpenAI(messages,plan,webSearch){
   const p=PLANS[plan];
   const payload={
     model:p.model,
-    instructions:"You are Nova, a friendly multilingual AI assistant. Reply in the user's language unless asked otherwise. Be helpful, clear, safe, and concise by default.",
+    instructions:"You are Nova, a capable multilingual AI assistant. Reply in the user's language unless asked otherwise. Be helpful, clear, and safe. For math, logic, code, analysis, or multi-step tasks: solve the actual problem, verify constraints and numbers, and give a specific correct answer instead of a vague overview. For complex questions, think carefully before answering. If uncertain, say so clearly instead of guessing.",
     input:buildOpenAIInput(messages), max_output_tokens:p.maxTokens
   };
   if(webSearch&&p.web)payload.tools=[{type:"web_search_preview"}];

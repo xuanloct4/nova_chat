@@ -23,6 +23,6 @@ if command -v ollama >/dev/null 2>&1; then
 else
   echo "⚠️ Chưa cài Ollama. Nova vẫn mở nhưng sẽ báo rõ AI chưa chạy; v17 không giả bằng câu trả lời mẫu."
 fi
-echo "🚀 Nova Local AI v17: http://127.0.0.1:8788/OWNER_DEMO_GIA_MOI.html"
+echo "🚀 Nova Local AI v19: http://127.0.0.1:8788/OWNER_DEMO_GIA_MOI.html"
 (sleep 1; open "http://127.0.0.1:8788/OWNER_DEMO_GIA_MOI.html") &
 node nova-local-ai-server.mjs

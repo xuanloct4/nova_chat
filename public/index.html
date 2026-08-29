@@ -356,7 +356,7 @@ html[data-theme="dark"] .vi-hq-card small{color:#d1d5db}
 }
 
 
-/* ===== NOVA CHAT THINKING INDICATOR ===== */
+/* ===== NOVA CHAT THINKING INDICATOR (neon glossy) ===== */
 .nova-thinking-message{
   opacity:1;
   animation:novaThinkingEnter .18s ease-out
@@ -365,29 +365,121 @@ html[data-theme="dark"] .vi-hq-card small{color:#d1d5db}
   background:linear-gradient(135deg,#7c3aed,#22d3ee)!important;
   color:white!important;
   font-weight:950!important;
-  box-shadow:0 5px 18px rgba(124,58,237,.18)
+  box-shadow:0 0 16px rgba(124,58,237,.34),0 0 28px rgba(34,211,238,.18)
 }
 .nova-thinking-bubble{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
   display:flex!important;
   align-items:center;
   gap:8px;
   width:max-content;
   max-width:min(520px,82vw);
   color:var(--muted)!important;
-  border:1px solid var(--line)!important;
-  background:var(--panel2)!important;
-  padding:10px 13px!important;
-  border-radius:16px!important;
-  box-shadow:0 4px 18px rgba(0,0,0,.035)
+  border:1px solid rgba(124,58,237,.26)!important;
+  background:linear-gradient(135deg,color-mix(in srgb,var(--panel2) 86%,#ede9fe 14%),color-mix(in srgb,var(--panel2) 82%,#ecfeff 18%))!important;
+  padding:10px 14px!important;
+  border-radius:999px!important;
+  box-shadow:
+    0 0 0 1px rgba(124,58,237,.12),
+    0 0 18px rgba(124,58,237,.22),
+    0 0 34px rgba(34,211,238,.14),
+    inset 0 1px 0 rgba(255,255,255,.18),
+    inset 0 -1px 0 rgba(124,58,237,.06);
+  animation:novaThinkNeonPulse 2.6s ease-in-out infinite
 }
-.nova-thinking-brain{
-  display:inline-block;
-  animation:novaBrainPulse 1.1s ease-in-out infinite
+.nova-thinking-bubble::before{
+  content:"";
+  position:absolute;
+  inset:-1px;
+  border-radius:inherit;
+  padding:1px;
+  background:linear-gradient(120deg,#7c3aed,#22d3ee,#c084fc,#06b6d4,#8b5cf6);
+  background-size:220% 220%;
+  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+  mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor;
+  mask-composite:exclude;
+  opacity:.86;
+  z-index:-1;
+  animation:novaThinkNeonBorder 3s ease-in-out infinite
+}
+.nova-thinking-bubble::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+  background:linear-gradient(180deg,rgba(255,255,255,.2) 0%,rgba(255,255,255,.04) 40%,transparent 72%);
+  pointer-events:none
+}
+html[data-theme="dark"] .nova-thinking-bubble{
+  border-color:rgba(34,211,238,.22)!important;
+  background:linear-gradient(135deg,color-mix(in srgb,var(--panel2) 70%,#1e1b4b 30%),color-mix(in srgb,var(--panel2) 66%,#0c4a6e 34%))!important;
+  box-shadow:
+    0 0 0 1px rgba(34,211,238,.1),
+    0 0 22px rgba(124,58,237,.34),
+    0 0 44px rgba(34,211,238,.2),
+    inset 0 1px 0 rgba(255,255,255,.08)
+}
+.nova-thinking-mark{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:18px;
+  height:18px;
+  color:#a78bfa;
+  flex-shrink:0;
+  filter:drop-shadow(0 0 5px rgba(124,58,237,.65)) drop-shadow(0 0 9px rgba(34,211,238,.35))
+}
+.nova-thinking-mark .nova-think-svg{
+  width:17px;
+  height:17px;
+  display:block
+}
+.nova-thinking-mark .nova-think-core{
+  animation:novaThinkPulse 1.15s ease-in-out infinite;
+  transform-origin:center
+}
+.nova-thinking-mark .nova-think-spin{
+  transform-origin:10px 10px;
+  animation:novaThinkRing 1.25s linear infinite
+}
+.nova-thinking-mark .nova-think-spin-b{
+  animation-duration:1.85s;
+  animation-direction:reverse;
+  opacity:.42
+}
+.nova-think-svg--voice{
+  width:42px;
+  height:42px;
+  color:#fff;
+  filter:drop-shadow(0 0 8px rgba(167,139,250,.75)) drop-shadow(0 0 14px rgba(34,211,238,.45))
+}
+@keyframes novaThinkPulse{
+  0%,100%{opacity:1}
+  50%{opacity:.62}
+}
+@keyframes novaThinkRing{
+  to{transform:rotate(360deg)}
+}
+@keyframes novaThinkNeonPulse{
+  0%,100%{
+    box-shadow:0 0 0 1px rgba(124,58,237,.12),0 0 18px rgba(124,58,237,.22),0 0 34px rgba(34,211,238,.14),inset 0 1px 0 rgba(255,255,255,.18)
+  }
+  50%{
+    box-shadow:0 0 0 1px rgba(34,211,238,.18),0 0 26px rgba(124,58,237,.36),0 0 48px rgba(34,211,238,.24),inset 0 1px 0 rgba(255,255,255,.24)
+  }
+}
+@keyframes novaThinkNeonBorder{
+  0%,100%{background-position:0% 50%;opacity:.74}
+  50%{background-position:100% 50%;opacity:1}
 }
 .nova-thinking-label{
   font-size:12px;
   font-weight:800;
-  color:var(--text)
+  color:var(--text);
+  text-shadow:0 0 12px rgba(124,58,237,.18)
 }
 .nova-thinking-dots{
   display:inline-flex;
@@ -397,8 +489,9 @@ html[data-theme="dark"] .vi-hq-card small{color:#d1d5db}
 }
 .nova-thinking-dots i{
   width:5px;height:5px;border-radius:50%;
-  background:currentColor;
-  opacity:.35;
+  background:linear-gradient(135deg,#a78bfa,#22d3ee);
+  box-shadow:0 0 6px rgba(124,58,237,.42);
+  opacity:.8;
   animation:novaThinkingDot .9s ease-in-out infinite
 }
 .nova-thinking-dots i:nth-child(2){animation-delay:.14s}
@@ -408,15 +501,16 @@ html[data-theme="dark"] .vi-hq-card small{color:#d1d5db}
   min-width:31px;
   font-size:9px;
   font-variant-numeric:tabular-nums;
-  color:var(--muted)
+  color:color-mix(in srgb,var(--muted) 70%,#22d3ee 30%)
+}
+.nova-thinking-slow-hint{
+  display:block;width:100%;margin-top:6px;
+  font-size:9px;line-height:1.35;
+  color:color-mix(in srgb,var(--muted) 82%,#a78bfa 18%)
 }
 @keyframes novaThinkingDot{
-  0%,60%,100%{transform:translateY(0);opacity:.28}
+  0%,60%,100%{transform:translateY(0);opacity:.45}
   30%{transform:translateY(-4px);opacity:1}
-}
-@keyframes novaBrainPulse{
-  0%,100%{transform:scale(1)}
-  50%{transform:scale(1.12)}
 }
 @keyframes novaThinkingEnter{
   from{opacity:0;transform:translateY(5px)}
@@ -921,6 +1015,7 @@ html[data-theme="dark"]{
 #voiceSettingsBtn{--nova-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%229%22%20y%3D%223%22%20width%3D%226%22%20height%3D%2211%22%20rx%3D%223%22%2F%3E%3Cpath%20d%3D%22M5%2011a7%207%200%200%200%2014%200M12%2018v3M8%2021h8%22%2F%3E%3C%2Fsvg%3E");}
 #apiSetupBtn{--nova-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m14%204%206%206-9%209H5v-6l9-9z%22%2F%3E%3Cpath%20d%3D%22m12%206%206%206M5%2019l-2%202%22%2F%3E%3C%2Fsvg%3E");}
 #webBtn{--nova-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%229%22%2F%3E%3Cpath%20d%3D%22M3%2012h18M12%203a15%2015%200%200%201%200%2018M12%203a15%2015%200%200%200%200%2018%22%2F%3E%3C%2Fsvg%3E");}
+#aiLangBtn{--nova-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m5%208%206%206%22%2F%3E%3Cpath%20d%3D%22m4%2014%206-6%202-3%22%2F%3E%3Cpath%20d%3D%22M2%205h12%22%2F%3E%3Cpath%20d%3D%22M7%202h1%22%2F%3E%3Cpath%20d%3D%22m22%2022-5-10-5%2010%22%2F%3E%3Cpath%20d%3D%22M14%2018h6%22%2F%3E%3C%2Fsvg%3E");}
 #autoSpeakBtn{--nova-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%205.5A4.5%204.5%200%200%201%208.5%204H12v16H8.5A4.5%204.5%200%200%200%204%2021.5v-16z%22%2F%3E%3Cpath%20d%3D%22M20%205.5A4.5%204.5%200%200%200%2015.5%204H12v16h3.5a4.5%204.5%200%200%201%204.5%201.5v-16z%22%2F%3E%3C%2Fsvg%3E");}
 #themeBtn{--nova-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20%2015.5A8%208%200%200%201%208.5%204%208%208%200%201%200%2020%2015.5z%22%2F%3E%3C%2Fsvg%3E");}
 #ownerImageBtn{--nova-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%224%22%20width%3D%2218%22%20height%3D%2216%22%20rx%3D%223%22%2F%3E%3Ccircle%20cx%3D%229%22%20cy%3D%2210%22%20r%3D%222%22%2F%3E%3Cpath%20d%3D%22m5%2018%204-4%203%203%203-3%204%204%22%2F%3E%3C%2Fsvg%3E");}
@@ -1120,7 +1215,7 @@ html:not([data-theme="dark"]) .secondary{
  <!-- NOVA_PERSONALIZE_FIX_V8 -->
 
 <style id="nova-v16-patch">
-/* Nova v17: visible delete-chat controls + smarter Local AI setup */
+/* Nova v18: adaptive smart review + cleaner model output */
 .delete-current-chat{min-width:104px!important;padding:0 12px!important;gap:7px!important;color:#fda4af!important;border-color:rgba(244,63,94,.42)!important;display:inline-flex!important;align-items:center;justify-content:center}
 .delete-current-chat:hover{background:linear-gradient(135deg,rgba(127,29,29,.72),rgba(76,5,25,.72))!important;border-color:rgba(251,113,133,.9)!important;box-shadow:0 0 18px rgba(244,63,94,.25)!important}
 .nova-trash-icon{width:16px;height:16px;display:inline-block;background:currentColor;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 7h16M9 7V4h6v3m-8 0 1 13h8l1-13M10 11v5m4-5v5' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 7h16M9 7V4h6v3m-8 0 1 13h8l1-13M10 11v5m4-5v5' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
@@ -1244,6 +1339,7 @@ html:not([data-theme="dark"]) .secondary{
  <button id="voiceSettingsBtn" class="icon ghost" title="Cài đặt giọng nói">Giọng</button>
  <button id="apiSetupBtn" class="icon ghost" title="Local AI Setup — không cần API key">AI</button>
  <button id="webBtn" class="icon ghost" title="Tìm web khi cần">Web</button>
+ <button id="aiLangBtn" class="icon ghost" title="Ngôn ngữ AI trả lời">Auto</button>
  <button id="autoSpeakBtn" class="icon ghost" title="AI tự đọc">Đọc</button>
  <button id="deleteCurrentChatBtn" class="icon ghost delete-current-chat" title="Xóa cuộc trò chuyện hiện tại"><span class="nova-trash-icon" aria-hidden="true"></span><span class="delete-chat-label">Xóa chat</span></button>
  <button id="themeBtn" class="icon ghost">☾</button>
@@ -1438,10 +1534,11 @@ html:not([data-theme="dark"]) .secondary{
       Chế độ trả lời
  <select id="localAiProfile">
  <option value="fast"> Nhanh — ít ngữ cảnh, trả lời gọn</option>
- <option value="balanced" selected> Cân bằng — khuyên dùng</option>
- <option value="smart"> Thông minh — model mạnh + ngữ cảnh lớn hơn</option>
+ <option value="balanced"> Cân bằng — cân bằng tốc độ/chất lượng</option>
+ <option value="smart" selected> Thông minh — tự kiểm tra câu khó (khuyên dùng)</option>
  <option value="deep"> Suy luận sâu 2 lượt — trả lời rồi tự kiểm tra lại</option>
- <option value="ultra"> Chuyên gia 2 lượt — context lớn nhất, chậm nhất</option>
+ <option value="ultra"> Chuyên gia 2 lượt — context lớn nhất</option>
+ <option value="genius"> Siêu trí tuệ 3 lượt — thông minh nhất, chậm nhất</option>
  </select>
  </label>
  <div class="local-ai-actions">
@@ -1452,13 +1549,17 @@ html:not([data-theme="dark"]) .secondary{
    <strong>Nâng cấp não Nova</strong>
    <small><b>auto</b> sẽ tự chọn model mạnh nhất đã cài. Nếu máy chỉ có gemma3:4b thì chất lượng vẫn bị giới hạn bởi model 4B.</small>
    <div class="local-ai-upgrade-actions">
-     <button id="useBestLocalModel" class="secondary" type="button">Tự chọn model mạnh nhất</button>
+     <button id="useMaxIntelligence" class="primary" type="button">Bật thông minh MAX</button>
+     <button id="useBestLocalModel" class="secondary" type="button">Tự chọn model + Thông minh</button>
+     <button id="installQwen32B" class="primary" type="button">Cài Qwen3 32B (mạnh nhất)</button>
+     <button id="installDeepSeekR1" class="secondary" type="button">Cài DeepSeek-R1 14B</button>
      <button id="installQwen8B" class="secondary" type="button">Cài Qwen3 8B (nhẹ)</button>
-     <button id="installQwen14B" class="primary" type="button">Cài Qwen3 14B (mạnh hơn)</button>
+     <button id="installQwen14B" class="secondary" type="button">Cài Qwen3 14B</button>
+     <button id="installNextRecommended" class="secondary" type="button">Cài model đề xuất tiếp theo</button>
    </div>
    <div id="modelInstallStatus"></div>
  </div>
- <div id="localAiInfo" class="offline-warning">Muốn chất lượng cao: model = auto + Suy luận sâu 2 lượt. Nếu máy đủ mạnh, cài Qwen3 14B.</div>
+ <div id="localAiInfo" class="offline-warning">Thông minh MAX: model = auto + Siêu trí tuệ 3 lượt. Máy đủ RAM 32GB+: cài Qwen3 32B hoặc DeepSeek-R1 14B.</div>
  </section>
 
  <section id="mediaModal" class="modal settings-modal hidden">
@@ -3075,7 +3176,9 @@ async function ownerRethinkAnswer(index){
 
   const question=String(chat.messages[userIndex]?.text||"");
   sending=true;
+  const rethinkProfile=$("#localAiProfile")?.value||"smart";
   showOwnerThinking("Đang suy nghĩ lại");
+  startOwnerThinkingPhases(rethinkProfile,true);
 
   try{
     let answer="";
@@ -3446,7 +3549,7 @@ function closeApiSetup(){
 async function installApiKey(){
   openLocalAiSettings();
   const info=$("#localAiInfo");
-  if(info)info.textContent="Nova v17 dùng Local AI trên máy, không cần OpenAI API key.";
+  if(info)info.textContent="Nova v18 dùng Local AI trên máy, không cần OpenAI API key.";
 }
 async function removeApiKey(){
   openLocalAiSettings();
@@ -3487,6 +3590,40 @@ const DEFAULT_PERSONALIZATION={
   memory:true
 };
 let personalization={...DEFAULT_PERSONALIZATION};
+
+const AI_REPLY_LANG_ORDER=["auto","vi","en"];
+function aiReplyLanguageLabel(lang){
+  if(lang==="vi")return "Tiếng Việt";
+  if(lang==="en")return "English";
+  return "Tự động";
+}
+function aiReplyLanguageShort(lang){
+  if(lang==="vi")return "VI";
+  if(lang==="en")return "EN";
+  return "Auto";
+}
+function setAiReplyLanguage(lang){
+  const next=AI_REPLY_LANG_ORDER.includes(lang)?lang:"auto";
+  personalization.language=next;
+  if($("#personalLanguage"))$("#personalLanguage").value=next;
+  savePersonalizationData();
+  updateAiLanguageUI();
+}
+function cycleAiReplyLanguage(){
+  const cur=personalization.language||"auto";
+  const i=AI_REPLY_LANG_ORDER.indexOf(cur);
+  const next=AI_REPLY_LANG_ORDER[(i+1+AI_REPLY_LANG_ORDER.length)%AI_REPLY_LANG_ORDER.length];
+  setAiReplyLanguage(next);
+  showToast?.("Nova trả lời: "+aiReplyLanguageLabel(next));
+}
+function updateAiLanguageUI(){
+  const b=$("#aiLangBtn");
+  if(!b)return;
+  const lang=personalization.language||"auto";
+  const short=aiReplyLanguageShort(lang);
+  b.textContent=lang==="auto"?short:short+" ✓";
+  b.title="Ngôn ngữ AI: "+aiReplyLanguageLabel(lang)+" — bấm để đổi";
+}
 
 
 const NOVA_FONT_MAP={
@@ -3543,6 +3680,7 @@ function loadPersonalization(){
     personalization={...DEFAULT_PERSONALIZATION};
   }
   applyTypographyPreferences(personalization);
+  updateAiLanguageUI();
   return personalization;
 }
 function savePersonalizationData(){
@@ -3606,6 +3744,7 @@ function fillPersonalizationForm(){
   $("#personalMemory").checked=personalization.memory!==false;
   updateTypographyPreview();
   updatePersonalPreview();
+  updateAiLanguageUI();
 }
 function openPersonalize(){
   document.querySelectorAll("#backdrop > .modal").forEach(m=>m.classList.add("hidden"));
@@ -3632,6 +3771,7 @@ function collectPersonalization(){
   };
   savePersonalizationData();
   applyTypographyPreferences(personalization);
+  updateAiLanguageUI();
   return personalization;
 }
 function resetPersonalization(){
@@ -3654,9 +3794,9 @@ async function askOnlineAI(){
   });
   let d={};try{d=await r.json()}catch{}
   if(!r.ok)throw new Error(d.error||"Local AI chưa sẵn sàng.");
-  lastAiMeta={model:d.model||"Ollama",profile:d.profile||"",passes:d.stats?.passes||1,reviewed:!!d.stats?.reviewed};
+  lastAiMeta={model:d.model||"Ollama",profile:d.profile||"",passes:d.stats?.passes||1,reviewed:!!d.stats?.reviewed,polished:!!d.stats?.polished,adaptive:!!d.stats?.adaptiveReview};
   const status=document.querySelector("#aiStatus");
-  if(status)status.textContent=` Local AI • ${lastAiMeta.model}${lastAiMeta.passes>1?` • ${lastAiMeta.passes} lượt`:""}`;
+  if(status)status.textContent=` Local AI • ${lastAiMeta.model}${lastAiMeta.passes>1?` • ${lastAiMeta.passes} lượt${lastAiMeta.polished?" MAX":lastAiMeta.adaptive?" (câu khó)":""}`:""}`;
   return String(d.text||"").trim();
 }
 
@@ -3853,6 +3993,54 @@ function makeReply(t){ return offlineReply(t); }
 
 let ownerThinkingTimer=null;
 let ownerThinkingStartedAt=0;
+let ownerThinkingPhaseTimers=[];
+const NOVA_THINKING_MARK='<span class="nova-thinking-mark" aria-hidden="true"><svg class="nova-think-svg" viewBox="0 0 20 20" fill="none" aria-hidden="true"><g class="nova-think-spin"><circle cx="10" cy="10" r="6.6" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-dasharray="11 15"/></g><g class="nova-think-spin nova-think-spin-b"><circle cx="10" cy="10" r="4.4" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-dasharray="7 11"/></g><circle class="nova-think-core" cx="10" cy="10" r="2.35" fill="currentColor"/></svg></span>';
+const NOVA_THINKING_MARK_VOICE='<svg class="nova-think-svg nova-think-svg--voice" viewBox="0 0 20 20" fill="none" aria-hidden="true"><g class="nova-think-spin"><circle cx="10" cy="10" r="6.6" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-dasharray="11 15"/></g><g class="nova-think-spin nova-think-spin-b"><circle cx="10" cy="10" r="4.4" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-dasharray="7 11"/></g><circle class="nova-think-core" cx="10" cy="10" r="2.35" fill="currentColor"/></svg>';
+
+function isOwnerComplexQuery(text){
+  const t=String(text||"").trim();
+  if(!t)return false;
+  if(t.length<24&&/^(chào|hello|hi|xin chào|cảm ơn|thanks|ok|ừ|vâng|bye)[!.?\s]*$/i.test(t))return false;
+  if(t.length>260)return true;
+  if((t.match(/\?/g)||[]).length>=2)return true;
+  return /\b(giải|giải thích|phân tích|so sánh|tính|code|lập trình|tại sao|làm sao|viết|sửa)\b/i.test(t)||/\d+\s*[\+\-\*\/]\s*\d+/.test(t);
+}
+
+function thinkingPhasesForProfile(profile,complex=false){
+  if(profile==="genius")return [
+    {at:0,label:"Đang suy nghĩ lượt 1/3"},
+    {at:12000,label:"Đang kiểm tra lại lượt 2/3"},
+    {at:45000,label:"Đang hoàn thiện lượt 3/3"}
+  ];
+  if(profile==="ultra"||profile==="deep")return [
+    {at:0,label:"Đang suy nghĩ"},
+    {at:10000,label:"Đang kiểm tra lại câu trả lời"}
+  ];
+  if(profile==="smart"&&complex)return [
+    {at:0,label:"Đang suy nghĩ"},
+    {at:8000,label:"Đang kiểm tra câu khó"}
+  ];
+  return [{at:0,label:"Đang suy nghĩ"}];
+}
+
+function updateOwnerThinking(label="Đang suy nghĩ"){
+  const labelEl=$("#ownerThinking")?.querySelector(".nova-thinking-label");
+  if(labelEl)labelEl.textContent=label;
+  const status=document.querySelector("#aiStatus");
+  if(status)status.textContent=label;
+}
+
+function stopOwnerThinkingPhases(){
+  ownerThinkingPhaseTimers.forEach(t=>clearTimeout(t));
+  ownerThinkingPhaseTimers=[];
+}
+
+function startOwnerThinkingPhases(profile="smart",complex=false){
+  stopOwnerThinkingPhases();
+  for(const p of thinkingPhasesForProfile(profile,complex)){
+    ownerThinkingPhaseTimers.push(setTimeout(()=>updateOwnerThinking(p.label),p.at));
+  }
+}
 
 function showOwnerThinking(label="Đang suy nghĩ"){
   hideOwnerThinking();
@@ -3875,6 +4063,7 @@ function showOwnerThinking(label="Đang suy nghĩ"){
   const bubble=document.createElement("div");
   bubble.className="bubble nova-thinking-bubble";
   bubble.innerHTML=`
+ ${NOVA_THINKING_MARK}
  <span class="nova-thinking-label">${label}</span>
  <span class="nova-thinking-dots" aria-label="đang suy nghĩ">
  <i></i><i></i><i></i>
@@ -3892,10 +4081,20 @@ function showOwnerThinking(label="Đang suy nghĩ"){
     if(!timeEl)return;
     const sec=(performance.now()-ownerThinkingStartedAt)/1000;
     timeEl.textContent=sec.toFixed(1)+"s";
+    if(sec>=90&&!bubble.dataset.slowHint){
+      bubble.dataset.slowHint="1";
+      const hint=document.createElement("span");
+      hint.className="nova-thinking-slow-hint";
+      hint.textContent="Model lớn (24B) đang chạy trên máy — thường mất 1–3 phút, đừng gửi thêm câu mới.";
+      bubble.appendChild(hint);
+      chat.scrollTop=chat.scrollHeight;
+    }
   },100);
+  updateOwnerThinking(label);
 }
 
 function hideOwnerThinking(){
+  stopOwnerThinkingPhases();
   if(ownerThinkingTimer){
     clearInterval(ownerThinkingTimer);
     ownerThinkingTimer=null;
@@ -4118,6 +4317,7 @@ html[data-theme="dark"]{
 #voiceSettingsBtn{--nova-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%229%22%20y%3D%223%22%20width%3D%226%22%20height%3D%2211%22%20rx%3D%223%22%2F%3E%3Cpath%20d%3D%22M5%2011a7%207%200%200%200%2014%200M12%2018v3M8%2021h8%22%2F%3E%3C%2Fsvg%3E");}
 #apiSetupBtn{--nova-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m14%204%206%206-9%209H5v-6l9-9z%22%2F%3E%3Cpath%20d%3D%22m12%206%206%206M5%2019l-2%202%22%2F%3E%3C%2Fsvg%3E");}
 #webBtn{--nova-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%229%22%2F%3E%3Cpath%20d%3D%22M3%2012h18M12%203a15%2015%200%200%201%200%2018M12%203a15%2015%200%200%200%200%2018%22%2F%3E%3C%2Fsvg%3E");}
+#aiLangBtn{--nova-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m5%208%206%206%22%2F%3E%3Cpath%20d%3D%22m4%2014%206-6%202-3%22%2F%3E%3Cpath%20d%3D%22M2%205h12%22%2F%3E%3Cpath%20d%3D%22M7%202h1%22%2F%3E%3Cpath%20d%3D%22m22%2022-5-10-5%2010%22%2F%3E%3Cpath%20d%3D%22M14%2018h6%22%2F%3E%3C%2Fsvg%3E");}
 #autoSpeakBtn{--nova-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%205.5A4.5%204.5%200%200%201%208.5%204H12v16H8.5A4.5%204.5%200%200%200%204%2021.5v-16z%22%2F%3E%3Cpath%20d%3D%22M20%205.5A4.5%204.5%200%200%200%2015.5%204H12v16h3.5a4.5%204.5%200%200%201%204.5%201.5v-16z%22%2F%3E%3C%2Fsvg%3E");}
 #themeBtn{--nova-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20%2015.5A8%208%200%200%201%208.5%204%208%208%200%201%200%2020%2015.5z%22%2F%3E%3C%2Fsvg%3E");}
 #ownerImageBtn{--nova-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%224%22%20width%3D%2218%22%20height%3D%2216%22%20rx%3D%223%22%2F%3E%3Ccircle%20cx%3D%229%22%20cy%3D%2210%22%20r%3D%222%22%2F%3E%3Cpath%20d%3D%22m5%2018%204-4%203%203%203-3%204%204%22%2F%3E%3C%2Fsvg%3E");}
@@ -4242,17 +4442,19 @@ async function send(){
   save();
   render();
 
+  const chatProfile=$("#localAiProfile")?.value||"smart";
   showOwnerThinking("Đang suy nghĩ");
+  startOwnerThinkingPhases(chatProfile,isOwnerComplexQuery(t));
 
   let answer="";
   try{
     if(await checkAI()){
       answer=await askOnlineAI();
     }else{
-      answer="Local AI thật chưa chạy hoặc chưa có model. Nova v17 không dùng bộ trả lời giả đơn giản nữa. Hãy mở START_NOVA_LOCAL_AI_MAC.command, rồi vào Cá nhân hoá → Local AI Setup để kiểm tra model.";
+      answer="Local AI thật chưa chạy hoặc chưa có model. Nova v18 không dùng bộ trả lời giả đơn giản nữa. Hãy mở START_NOVA_LOCAL_AI_MAC.command, rồi vào Cá nhân hoá → Local AI Setup để kiểm tra model.";
     }
   }catch(e){
-    answer=`Local AI chưa trả lời được: ${e.message||"không kết nối được"}. Nova v17 không thay thế lỗi này bằng câu trả lời mẫu nữa.`;
+    answer=`Local AI chưa trả lời được: ${e.message||"không kết nối được"}. Nova v18 không thay thế lỗi này bằng câu trả lời mẫu nữa.`;
   }finally{
     hideOwnerThinking();
   }
@@ -4431,6 +4633,7 @@ $("#webBtn").onclick=()=>{
   localStorage.setItem("nova_web_search",webSearch?"on":"off");
   updateWebUI();
 };
+$("#aiLangBtn").onclick=cycleAiReplyLanguage;
 updateWebUI();
 checkAI();
 $("#micBtn").onclick=toggleMic;
@@ -4596,7 +4799,10 @@ function ownerVoiceVisual(mode,stateText,transcript=""){
   if(!orb)return;
   orb.classList.remove("listening","thinking","speaking");
   if(mode)orb.classList.add(mode);
-  if(icon)icon.textContent=mode==="listening"?"Mic":mode==="thinking"?"Nghĩ":mode==="speaking"?"Nói":"Nghe";
+  if(icon){
+    if(mode==="thinking")icon.innerHTML=NOVA_THINKING_MARK_VOICE;
+    else icon.textContent=mode==="listening"?"Mic":mode==="speaking"?"Nói":"Nghe";
+  }
   $("#ownerVoiceState").textContent=stateText||"Sẵn sàng";
   if(transcript)$("#ownerVoiceTranscript").textContent=transcript;
 }
@@ -4649,7 +4855,9 @@ async function ownerProcessVoiceTurn(text){
   ownerVoiceProcessing=true;
   ownerStopVoiceRecognition();
   ownerVoiceVisual("thinking","Nova đang suy nghĩ...",text);
+  const voiceProfile=$("#localAiProfile")?.value||"smart";
   showOwnerThinking("Đang suy nghĩ từ giọng nói");
+  startOwnerThinkingPhases(voiceProfile,isOwnerComplexQuery(text));
 
   ensure();
   const chat=chats[current];
@@ -4792,7 +5000,7 @@ async function refreshLocalAiStatus(){
     if(dl)dl.innerHTML=`<option value="auto"></option>`+(d.ollama?.models||[]).map(name=>`<option value="${String(name).replaceAll('"','&quot;')}"></option>`).join("");
     if($("#localAiInfo")&&d.chat){
       const actual=d.ollama?.model||"chưa có";
-      $("#localAiInfo").textContent=`${d.chat.profileLabel||"Cân bằng"} • model thực tế: ${actual} • ${d.chat.review?"2 lượt tự kiểm tra • ":""}nhớ tối đa ${d.chat.historyMessages||40} tin nhắn • ngữ cảnh ${d.chat.context||8192} • tối đa ${d.chat.maxTokens||1200} token.`;
+      $("#localAiInfo").textContent=`${d.chat.profileLabel||"Cân bằng"} • model thực tế: ${actual} • ${d.chat.polish?"3 lượt MAX • ":d.chat.review?"2 lượt luôn • ":d.chat.adaptiveReview?"tự kiểm tra câu khó • ":""}nhớ tối đa ${d.chat.historyMessages||40} tin nhắn • ngữ cảnh ${d.chat.context||8192} • tối đa ${d.chat.maxTokens||1200} token.`;
     }
     aiOnline=!!d.ollama?.ok;
   }catch{
@@ -4824,7 +5032,7 @@ async function refreshModelInstallStatus(){
     if(d.status==="done"){
       out.textContent=`Đã cài ${d.model}. Nova đã chuyển sang model này.`;
       clearInterval(modelInstallTimer);modelInstallTimer=null;
-      $("#localModelInput").value=d.model;$("#localAiProfile").value="deep";
+      const prof=(/32b|deepseek-r1|24b/i.test(d.model||"")?"genius":/14b|devstral/i.test(d.model||"")?"ultra":"smart");$("#localModelInput").value=d.model;$("#localAiProfile").value=prof;
       await refreshLocalAiStatus();return;
     }
     if(d.status==="error"){out.textContent=`Cài model lỗi: ${d.message||"không rõ"}`;clearInterval(modelInstallTimer);modelInstallTimer=null;}
@@ -4842,6 +5050,28 @@ async function installLocalModel(model,label){
 }
 async function installSmartLocalModel(){return installLocalModel("qwen3:8b","Qwen3 8B");}
 async function installStrongLocalModel(){return installLocalModel("qwen3:14b","Qwen3 14B");}
+async function installMaxLocalModel(){return installLocalModel("qwen3:32b","Qwen3 32B");}
+async function installReasoningLocalModel(){return installLocalModel("deepseek-r1:14b","DeepSeek-R1 14B");}
+async function useMaxIntelligenceConfig(){
+  try{
+    const r=await fetch("/api/local/max-intelligence",{method:"POST"});
+    const d=await r.json();
+    if(!r.ok)throw new Error(d.error||"Không bật được chế độ MAX.");
+    $("#localModelInput").value="auto";
+    $("#localAiProfile").value="genius";
+    if($("#localAiInfo"))$("#localAiInfo").textContent=`Đã bật Siêu trí tuệ 3 lượt • model: ${d.bestModel||"auto"}`;
+    await refreshLocalAiStatus();
+    showToast?.("Đã bật chế độ thông minh MAX.");
+  }catch(e){showToast?.(" "+(e.message||"lỗi"));}
+}
+async function installNextRecommendedModel(){
+  try{
+    const r=await fetch("/api/local/recommended-model",{cache:"no-store"});
+    const d=await r.json();
+    if(!d.next)return showToast?.("Đã cài đủ model đề xuất. Model tốt nhất hiện có: "+(d.bestInstalled||"auto"));
+    return installLocalModel(d.next.id,d.next.label);
+  }catch(e){showToast?.("Không đọc được model đề xuất: "+(e.message||"lỗi"));}
+}
 function openLocalAiSettings(){
   document.querySelectorAll("#backdrop > .modal").forEach(m=>m.classList.add("hidden"));
   $("#localAiModal").classList.remove("hidden");
@@ -4852,7 +5082,11 @@ $("#localAiBtn").onclick=openLocalAiSettings;
 $("#closeLocalAi").onclick=()=>{$("#localAiModal").classList.add("hidden");$("#backdrop").classList.add("hidden");};
 $("#refreshLocalAiStatus").onclick=refreshLocalAiStatus;
 $("#saveLocalAiConfig").onclick=saveLocalAiConfig;
-$("#useBestLocalModel")?.addEventListener("click",()=>{$("#localModelInput").value="auto";$("#localAiProfile").value="deep";saveLocalAiConfig();});
+$("#useMaxIntelligence")?.addEventListener("click",useMaxIntelligenceConfig);
+$("#useBestLocalModel")?.addEventListener("click",()=>{$("#localModelInput").value="auto";$("#localAiProfile").value="smart";saveLocalAiConfig();});
+$("#installQwen32B")?.addEventListener("click",installMaxLocalModel);
+$("#installDeepSeekR1")?.addEventListener("click",installReasoningLocalModel);
+$("#installNextRecommended")?.addEventListener("click",installNextRecommendedModel);
 $("#installQwen8B")?.addEventListener("click",installSmartLocalModel);
 $("#installQwen14B")?.addEventListener("click",installStrongLocalModel);
 
